@@ -17,14 +17,20 @@ export async function generateSketch(
     { role: 'user', content: userPrompt },
   ]);
 
+  // Split on the descriptor delimiter
+  const DELIMITER = '|||DESCRIPTORS|||';
+  const delimiterIndex = raw.indexOf(DELIMITER);
+
+  const rawCode = delimiterIndex !== -1 ? raw.slice(0, delimiterIndex) : raw;
+  const aestheticDescriptors = delimiterIndex !== -1
+    ? raw.slice(delimiterIndex + DELIMITER.length).trim()
+    : `color: unknown | motion: unknown | density: unknown | geometry: unknown | mood signal: ${mood}`;
+
   // Strip markdown code fences if the model wraps the output despite instructions
-  const stripped = raw.replace(/^```[\w]*\n?/m, '').replace(/```\s*$/m, '').trim();
+  const stripped = rawCode.replace(/^```[\w]*\n?/m, '').replace(/```\s*$/m, '').trim();
 
   // Remove any background() calls — black is enforced at the container level
   const code = stripped.replace(/^\s*background\s*\([^)]*\)\s*;?\s*$/gm, '');
-
-  // Summarise the new sketch aesthetically (placeholder — will be enriched in M3)
-  const aestheticDescriptors = `sketch generated for mood "${mood}"`;
 
   const entry: SketchEntry = { code, aestheticDescriptors };
 

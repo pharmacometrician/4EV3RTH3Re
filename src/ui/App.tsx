@@ -1,8 +1,9 @@
 import { useState, useCallback } from 'react';
 import { SketchFrame } from './SketchFrame';
 import { MoodInput } from './MoodInput';
-import { generateSketch } from '../agent';
-import type { Mood, AgentState } from '../types';
+import { ReactionBar } from './ReactionBar';
+import { generateSketch, applyReaction } from '../agent';
+import type { Mood, AgentState, Reaction } from '../types';
 import './App.css';
 
 // Shown before the user submits their first mood
@@ -82,7 +83,8 @@ export function App() {
     setMood(incoming);
 
     try {
-      const { code, nextState } = await generateSketch(incoming, agentState);
+      // New mood resets session state
+      const { code, nextState } = await generateSketch(incoming, null);
       setSketchCode(code);
       setAgentState(nextState);
     } catch (e) {
@@ -90,7 +92,24 @@ export function App() {
     } finally {
       setLoading(false);
     }
-  }, [agentState]);
+  }, []);
+
+  const handleReaction = useCallback(async (reaction: Reaction) => {
+    if (!agentState || !mood) return;
+    setError(null);
+    setLoading(true);
+
+    try {
+      const stateWithReaction = applyReaction(agentState, reaction);
+      const { code, nextState } = await generateSketch(mood, stateWithReaction);
+      setSketchCode(code);
+      setAgentState(nextState);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Generation failed');
+    } finally {
+      setLoading(false);
+    }
+  }, [agentState, mood]);
 
   return (
     <div className="app">
@@ -114,6 +133,9 @@ export function App() {
             <div className="current-mood">
               mood: <span>{mood}</span>
             </div>
+          )}
+          {agentState && (
+            <ReactionBar onReact={handleReaction} disabled={loading} />
           )}
           <MoodInput onSubmit={handleMood} disabled={loading} />
         </div>

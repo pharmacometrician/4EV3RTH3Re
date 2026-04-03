@@ -93,6 +93,112 @@ body {
   color: var(--accent);
 }
 
+/* Reaction bar */
+.reaction-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.reaction-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.reaction-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reaction-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.reaction-btn:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.reaction-btn--different {
+  border-color: rgba(255, 100, 100, 0.3);
+  color: rgba(255, 100, 100, 0.6);
+}
+
+.reaction-btn--different:hover:not(:disabled) {
+  color: #ff6464;
+  border-color: #ff6464;
+}
+
+.reaction-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.reaction-free {
+  display: flex;
+  gap: 8px;
+}
+
+.reaction-free input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.reaction-free input::placeholder {
+  color: var(--text-dim);
+}
+
+.reaction-free input:focus {
+  border-color: rgba(200, 255, 0, 0.3);
+}
+
+.reaction-free button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.reaction-free button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.reaction-free button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 /* Mood input */
 .mood-input {
   display: flex;
