@@ -3,12 +3,11 @@ import type { KeyboardEvent } from 'react';
 import type { Mood } from '../types';
 
 const MOOD_CHIPS: Mood[] = [
-  'anxious',
-  'calm',
-  'chaotic',
-  'melancholy',
-  'euphoric',
-  'restless',
+  'focussed',
+  'persistent',
+  'fearless',
+  'existential',
+  'busy',
 ];
 
 interface MoodInputProps {
@@ -47,7 +46,7 @@ export function MoodInput({ onSubmit, disabled = false }: MoodInputProps) {
       <div className="mood-field">
         <input
           type="text"
-          placeholder="describe your mood..."
+          placeholder="Hi, I'm 4EV. I'm your 4EV3R friend. How are we feeling?"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKey}

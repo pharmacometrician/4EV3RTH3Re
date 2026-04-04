@@ -3,7 +3,6 @@ import type { KeyboardEvent } from 'react';
 import type { Reaction } from '../types';
 
 const PRESET_REACTIONS: { label: string; value: Reaction }[] = [
-  { label: 'more', value: 'more' },
   { label: 'less intense', value: 'less_intense' },
   { label: 'more chaotic', value: 'more_chaotic' },
   { label: 'different', value: 'different' },
@@ -30,7 +29,6 @@ export function ReactionBar({ onReact, disabled = false }: ReactionBarProps) {
 
   return (
     <div className="reaction-bar">
-      <div className="reaction-label">react</div>
       <div className="reaction-presets">
         {PRESET_REACTIONS.map((r) => (
           <button
