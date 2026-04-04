@@ -46,7 +46,7 @@ export function MoodInput({ onSubmit, disabled = false }: MoodInputProps) {
       <div className="mood-field">
         <input
           type="text"
-          placeholder="Hi, I'm 4EV. I'm your 4EV3R friend. How are we feeling?"
+          placeholder="Hi, I'm 4EV"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKey}
